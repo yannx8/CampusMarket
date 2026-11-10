@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5000/api
+
+### 1. Check Server Health
+GET {{baseUrl}}/health
+
+### 2. Get All Items from MariaDB
+GET {{baseUrl}}/items
+
+### 3. Create a New Item Listing
+POST {{baseUrl}}/items
+Content-Type: application/json
+
+{
+  "title": "Calculatrice Scientifique Casio",
+  "price": 15000,
+  "category": "Electronics",
+  "seller": "Student A"
+}
+
+### 4. Get an Item by ID
+GET {{baseUrl}}/items/1
+
+### 5. Update an Item Listing
+PUT {{baseUrl}}/items/1
+Content-Type: application/json
+
+{
+  "title": "Calculatrice Scientifique Casio FX-992",
+  "price": 16000,
+  "category": "Electronics",
+  "seller": "Student A"
+}
+
+### 6. Delete an Item Listing
+DELETE {{baseUrl}}/items/1
