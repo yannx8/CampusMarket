@@ -1,35 +1,130 @@
 @baseUrl = http://localhost:5000/api
 
-### 1. Check Server Health
-GET {{baseUrl}}/health
 
-### 2. Get All Items from MariaDB
-GET {{baseUrl}}/items
 
-### 3. Create a New Item Listing
+
+
+  tartextends": "expo/tsconfig.base",
+
+
+### 1. Register a Buyer Account
+POST {{baseUrl}}/auth/register
+
+Content-Type: application/json
+
+
+{
+"name": "Alice Buyer",
+
+"email": "alice@student.cm",
+"password": "Password123",
+
+"role": "buyer"
+}
+
+
+### 2. Register a Seller Account
+
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+
+{
+
+"name": "Bob Seller",
+"email": "bob@student.cm",
+
+"password": "Password123",
+"role": "seller"
+
+}
+
+
+### 3. Login as Buyer (Save token)
+# @name buyerLogin
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+
+{
+
+"email": "alice@student.cm",
+"password": "Password123"
+
+
+
+
+
+}
+
+
+### 4. Login as Seller (Save token)
+# @name sellerLogin
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+
+{
+
+"email": "bob@student.cm",
+"password": "Password123"
+
+}
+
+
+### 5. SECURITY TEST: Buyer Attempts to Create an Item (Expected: 403 Forbidden)
+POST {{baseUrl}}/items
+
+Authorization: Bearer {{buyerLogin.response.body.token}}
+Content-Type: application/json
+
+
+{
+
+"title": "Unauthorized Item",
+"price": 5000,
+
+"category": "Books"
+}
+
+
+### 6. AUTHORIZATION TEST: Seller Successfully Creates an Item (Expected: 201 Created)
+
+POST {{baseUrl}}/items
+Authorization: Bearer {{sellerLogin.response.body.token}}
+
+Content-Type: application/json
+
+
+{
+"title": "Casio Scientific Calculator",
+
+
+
+
+
+"price": 12000,
+"category": "Electronics"
+
+}
+
+
+### 7. FUNCTIONAL TEST: Get Items with Search & Filters
+GET {{baseUrl}}/items?search=Casio&category=Electronics&minPrice=10000&maxPrice=15000
+
+
+### 8. SECURITY TEST: Access Protected Route Without Token (Expected: 401 Unauthorized)
+
 POST {{baseUrl}}/items
 Content-Type: application/json
 
-{
-  "title": "Calculatrice Scientifique Casio",
-  "price": 15000,
-  "category": "Electronics",
-  "seller": "Student A"
-}
-
-### 4. Get an Item by ID
-GET {{baseUrl}}/items/1
-
-### 5. Update an Item Listing
-PUT {{baseUrl}}/items/1
-Content-Type: application/json
 
 {
-  "title": "Calculatrice Scientifique Casio FX-992",
-  "price": 16000,
-  "category": "Electronics",
-  "seller": "Student A"
-}
 
-### 6. Delete an Item Listing
-DELETE {{baseUrl}}/items/1
+"title": "Hacker Item",
+"price": 100,
+
+"category": "General"
+}
